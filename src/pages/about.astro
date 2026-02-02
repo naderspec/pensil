@@ -1,0 +1,127 @@
+---
+import ContactCTA from '../components/ContactCTA.astro';
+import Hero from '../components/Hero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title="About | Pensil-production"
+	description="About Pensil-production — a creative studio focused on photography, cinematography, and documentary storytelling"
+>
+	<div class="stack gap-20">
+		<main class="wrapper about">
+			<Hero
+				title="About Pensil-production"
+				tagline="We tell visual stories through photography, film, and documentary—capturing reality with intention and craft."
+			>
+				<img
+					width="1553"
+					height="873"
+					src="/assets/at-work.jpg"
+					alt="Pensil-production team working on a documentary film production"
+				/>
+			</Hero>
+
+			<section>
+				<h2 class="section-title">Background</h2>
+				<div class="content">
+					<p>
+						Pensil-production is a creative studio dedicated to visual storytelling. We work at the
+						intersection of photography, cinematography, and documentary filmmaking—creating authentic
+						narratives rooted in real moments and human emotion.
+					</p>
+					<p>
+						Our approach is research-driven and story-first. Whether we are documenting cultural spaces,
+						working with brands, or producing long-form documentaries, we focus on clarity, mood, and
+						meaning in every frame.
+					</p>
+					<p>
+						We believe strong visuals come from trust, observation, and patience. That philosophy guides
+						our process from pre-production through final delivery.
+					</p>
+				</div>
+			</section>
+
+			<section>
+				<h2 class="section-title">Experience</h2>
+				<div class="content">
+					<p>
+						Our team has collaborated with independent artists, organizations, media platforms, and
+						cultural institutions across a wide range of visual projects—from editorial photography to
+						brand films and documentary productions.
+					</p>
+				</div>
+			</section>
+
+			<section>
+				<h2 class="section-title">Capabilities</h2>
+				<div class="content">
+					<p>
+						Photography, cinematography, documentary filmmaking, visual research, creative direction,
+						post-production, and narrative development.
+					</p>
+				</div>
+			</section>
+		</main>
+
+		<ContactCTA />
+	</div>
+</BaseLayout>
+
+<style>
+	.about {
+		display: flex;
+		flex-direction: column;
+		gap: 3.5rem;
+	}
+
+	img {
+		margin-top: 1.5rem;
+		border-radius: 1.5rem;
+		box-shadow: var(--shadow-md);
+	}
+
+	section {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		color: var(--gray-200);
+	}
+
+	.section-title {
+		grid-column-start: 1;
+		font-size: var(--text-xl);
+		color: var(--gray-0);
+	}
+
+	.content {
+		grid-column: 2 / 4;
+	}
+
+	.content :global(a) {
+		text-decoration: 1px solid underline transparent;
+		text-underline-offset: 0.25em;
+		transition: text-decoration-color var(--theme-transition);
+	}
+
+	.content :global(a:hover),
+	.content :global(a:focus) {
+		text-decoration-color: currentColor;
+	}
+
+	@media (min-width: 50em) {
+		.about {
+			display: grid;
+			grid-template-columns: 1fr 60% 1fr;
+		}
+
+		.about > :global(:first-child) {
+			grid-column-start: 2;
+		}
+
+		section {
+			display: contents;
+			font-size: var(--text-lg);
+		}
+	}
+</style>
